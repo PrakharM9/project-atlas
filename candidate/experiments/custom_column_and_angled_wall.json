@@ -1,0 +1,76 @@
+{
+  "id": "custom_column_and_angled_wall",
+  "name": "Custom — Tall Column + Angled Wall + Off-axis Stations",
+  "level": 1,
+  "description": "Candidate-made stress layout: a too-tall-to-overfly sensor column on the outer route, a yawed partition wall on the inner/mid route, stations at asymmetric angles and radii, a rotated module, sensor noise and a first-attempt gripper slip.",
+  "workspace": {
+    "xMin": -0.75,
+    "xMax": 0.85,
+    "yMin": -0.80,
+    "yMax": 0.80,
+    "zMin": 0.0,
+    "zMax": 1.15
+  },
+  "initialJoints": [0, 0, 0, 0, 1.5707963267948966, 0],
+  "platforms": [
+    {
+      "id": "source_station",
+      "label": "Source Station A",
+      "role": "source",
+      "position": [0.52, -0.26, 0.02],
+      "size": [0.18, 0.18, 0.04],
+      "yaw": 0
+    },
+    {
+      "id": "destination_station",
+      "label": "Processing Station B (Off-axis)",
+      "role": "destination",
+      "position": [0.24, 0.46, 0.02],
+      "size": [0.18, 0.18, 0.04],
+      "yaw": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "EM-01",
+      "name": "Energy Module 01",
+      "position": [0.52, -0.26, 0.08],
+      "yaw": -0.9,
+      "size": [0.07, 0.07, 0.08]
+    }
+  ],
+  "destination": {
+    "id": "destination_station",
+    "targetObjectId": "EM-01",
+    "position": [0.24, 0.46, 0.08],
+    "surfaceZ": 0.04,
+    "tolerance": 0.025,
+    "zTolerance": 0.012,
+    "yawTolerance": null
+  },
+  "obstacles": [
+    {
+      "id": "outer_sensor_column",
+      "type": "cylinder",
+      "position": [0.62, 0.12, 0.47],
+      "radius": 0.06,
+      "height": 0.94
+    },
+    {
+      "id": "angled_partition",
+      "type": "box",
+      "position": [0.40, 0.16, 0.24],
+      "size": [0.26, 0.06, 0.48],
+      "yaw": 0.7
+    }
+  ],
+  "sensorNoise": {
+    "enabled": true,
+    "maxPositionError": 0.010,
+    "maxYawError": 0.08
+  },
+  "faultInjection": {
+    "enabled": true,
+    "gripperSlipAttempts": 1
+  }
+}
