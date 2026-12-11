@@ -1,0 +1,6 @@
+# local virtual environment and secrets
+.venv/
+.env
+__pycache__/
+*.pyc
+out/webcam/

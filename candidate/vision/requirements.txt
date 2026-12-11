@@ -1,0 +1,4 @@
+# Level 3 vision pipeline (CPU only). Python 3.10+.
+# Developed and verified with opencv-python 5.1.0 / numpy 2.5.5; OpenCV 4.8+ is expected to work.
+numpy>=1.24
+opencv-python>=4.8

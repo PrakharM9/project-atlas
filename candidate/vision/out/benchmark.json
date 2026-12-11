@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "rotated rect -75 deg",
+      "passed": true,
+      "detail": "centroid err 0.009px, area err 0.01%, angle -75.01 (err 0.006 deg)"
+    },
+    {
+      "check": "rotated rect -30 deg",
+      "passed": true,
+      "detail": "centroid err 0.004px, area err 0.01%, angle -30.00 (err 0.002 deg)"
+    },
+    {
+      "check": "rotated rect +0 deg",
+      "passed": true,
+      "detail": "centroid err 0.336px, area err 0.00%, angle -0.00 (err 0.000 deg)"
+    },
+    {
+      "check": "rotated rect +20 deg",
+      "passed": true,
+      "detail": "centroid err 0.036px, area err 0.02%, angle 20.00 (err 0.004 deg)"
+    },
+    {
+      "check": "rotated rect +45 deg",
+      "passed": true,
+      "detail": "centroid err 0.133px, area err 0.05%, angle 45.00 (err 0.000 deg)"
+    },
+    {
+      "check": "rotated rect +60 deg",
+      "passed": true,
+      "detail": "centroid err 0.005px, area err 0.01%, angle 60.00 (err 0.002 deg)"
+    },
+    {
+      "check": "rotated rect +89 deg",
+      "passed": true,
+      "detail": "centroid err 0.056px, area err 0.01%, angle 88.98 (err 0.024 deg)"
+    },
+    {
+      "check": "mask cleaning (noise, holes, distractor)",
+      "passed": true,
+      "detail": "IoU with clean object 0.9901, components 1"
+    },
+    {
+      "check": "empty mask -> no geometry",
+      "passed": true,
+      "detail": "returns None"
+    },
+    {
+      "check": "mock-VLM: no hallucinated mask while absent",
+      "passed": true,
+      "detail": "26 absent frames checked, offending frames []"
+    },
+    {
+      "check": "mock-VLM: LOST -> REACQUIRING -> TRACKING after re-entry",
+      "passed": true,
+      "detail": "re-acquired (TRACKING) at frame 102 (object re-enters at 100)"
+    },
+    {
+      "check": "mock-VLM: localisation accuracy while TRACKING",
+      "passed": true,
+      "detail": "centroid err median 0.13px / p95 0.28px, orientation err median 0.15 deg, tracked 89% of visible frames"
+    },
+    {
+      "check": "mock-VLM: frame loop never blocked by grounding",
+      "passed": true,
+      "detail": "worst single-frame latency 77.3 ms vs 300 ms grounding latency; 3 grounding requests in 5.5s"
+    },
+    {
+      "check": "colour-grounder: no hallucinated mask while absent",
+      "passed": true,
+      "detail": "26 absent frames checked, offending frames []"
+    },
+    {
+      "check": "colour-grounder: LOST -> REACQUIRING -> TRACKING after re-entry",
+      "passed": true,
+      "detail": "re-acquired (TRACKING) at frame 103 (object re-enters at 100)"
+    },
+    {
+      "check": "colour-grounder: localisation accuracy while TRACKING",
+      "passed": true,
+      "detail": "centroid err median 0.15px / p95 0.30px, orientation err median 0.19 deg, tracked 96% of visible frames"
+    },
+    {
+      "check": "compressed-video: no hallucinated mask while absent",
+      "passed": true,
+      "detail": "26 absent frames checked, offending frames []"
+    },
+    {
+      "check": "compressed-video: LOST -> REACQUIRING -> TRACKING after re-entry",
+      "passed": true,
+      "detail": "re-acquired (TRACKING) at frame 103 (object re-enters at 100)"
+    },
+    {
+      "check": "compressed-video: localisation accuracy while TRACKING",
+      "passed": true,
+      "detail": "centroid err median 0.23px / p95 0.43px, orientation err median 0.28 deg, tracked 96% of visible frames"
+    },
+    {
+      "check": "benchmark 640x480 >= 15 FPS (p95)",
+      "passed": true,
+      "detail": "avg 16.483 ms (60.7 FPS), p95 23.136 ms (43.2 FPS), max 115.687 ms over 320 frames"
+    },
+    {
+      "check": "benchmark 1280x960 input >= 15 FPS (p95)",
+      "passed": true,
+      "detail": "avg 17.032 ms (58.7 FPS), p95 23.446 ms (42.7 FPS), max 113.124 ms over 320 frames"
+    }
+  ],
+  "benchmark": [
+    {
+      "input": "640x480",
+      "frames": 320,
+      "avg_ms": 16.483,
+      "p95_ms": 23.136,
+      "max_ms": 115.687,
+      "fps_avg": 60.7,
+      "fps_p95": 43.2
+    },
+    {
+      "input": "1280x960",
+      "frames": 320,
+      "avg_ms": 17.032,
+      "p95_ms": 23.446,
+      "max_ms": 113.124,
+      "fps_avg": 58.7,
+      "fps_p95": 42.7
+    }
+  ],
+  "opencv": "5.1.0",
+  "numpy": "2.5.5"
+}
